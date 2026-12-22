@@ -30,10 +30,10 @@ public class HouseholdInvitationService {
     @Transactional
     public InvitationResponse inviteUser(Long householdId, Long inviteByUserId, InviteUserRequest request) {
         // Verificar que invitado sea OWNER o ADMIN
-        HouseholdMember inviter = memberRepository.findByHouseholdIdAndUserId(householdId, inviteByUserId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar"));
+        HouseholdMember inviter = memberRepository.findByHouseholdIdAndUserId(householdId, inviteByUserId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar."));
 
         if (inviter.getRole() == HouseholdMember.Role.MEMBER) {
-            throw new RuntimeException("Solo propietarios y administradores pueden invitar");
+            throw new RuntimeException("Solo propietarios y administradores pueden invitar.");
         }
 
         // Verificar si invitado ya es miembro
@@ -41,7 +41,7 @@ public class HouseholdInvitationService {
                 .ifPresent(user -> {
                     boolean isMember = memberRepository.existsByHouseholdIdAndUserId(householdId, user.getId());
                     if (isMember) {
-                        throw new RuntimeException("Este usuario ya es miembro del hogar");
+                        throw new RuntimeException("Este usuario ya es miembro del hogar.");
                     }
                 });
 
@@ -49,7 +49,7 @@ public class HouseholdInvitationService {
         boolean existsPending = invitationRepository.existsByHouseholdIdAndInvitedUserEmailAndStatus(householdId, request.getInvitedUserEmail(), HouseholdInvitation.Status.PENDING);
 
         if (existsPending) {
-            throw new RuntimeException("Ya existe una invitación pendiente para este email");
+            throw new RuntimeException("Ya existe una invitación pendiente para este email.");
         }
 
         // Crear invitación
@@ -64,7 +64,7 @@ public class HouseholdInvitationService {
         HouseholdInvitation savedInvitation = invitationRepository.save(invitation);
 
         // Buscar household para respuesta
-        Household household = householdRepository.findById(householdId).orElseThrow(() -> new RuntimeException("Hogar no encontrado"));
+        Household household = householdRepository.findById(householdId).orElseThrow(() -> new RuntimeException("Hogar no encontrado."));
 
         return convertToInvitationResponse(savedInvitation, household);
     }
@@ -87,14 +87,14 @@ public class HouseholdInvitationService {
     @Transactional
     public void acceptInvitation(Long invitationId, Long userId) {
         // Buscar invitaciones pendientes
-        HouseholdInvitation invitation = invitationRepository.findByIdAndStatus(invitationId, HouseholdInvitation.Status.PENDING).orElseThrow(() -> new RuntimeException("Invitación no encontrada o ya procesada"));
+        HouseholdInvitation invitation = invitationRepository.findByIdAndStatus(invitationId, HouseholdInvitation.Status.PENDING).orElseThrow(() -> new RuntimeException("Invitación no encontrada o ya procesada."));
 
         // Buscar usuario que acepta
-        var user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        var user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         // Verificar que email del usuario coincide con el de la invitación
         if (!user.getEmail().equals(invitation.getInvitedUserEmail())) {
-            throw new RuntimeException("Esta invitación no es para el email indicado");
+            throw new RuntimeException("Esta invitación no es para tu email.");
         }
 
         // Crear miembro en el hogar
@@ -116,14 +116,14 @@ public class HouseholdInvitationService {
     @Transactional
     public void rejectedInvitation(Long invitationId, Long userId) {
         // Buscar invitaciones pendientes
-        HouseholdInvitation invitation = invitationRepository.findByIdAndStatus(invitationId, HouseholdInvitation.Status.PENDING).orElseThrow(() -> new RuntimeException("Invitación no encontrada o ya procesada"));
+        HouseholdInvitation invitation = invitationRepository.findByIdAndStatus(invitationId, HouseholdInvitation.Status.PENDING).orElseThrow(() -> new RuntimeException("Invitación no encontrada o ya procesada."));
 
         // Buscar usuario que rechaza
-        var user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+        var user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         // Verificar que email del usuario coincide con el de la invitación
         if (!user.getEmail().equals(invitation.getInvitedUserEmail())) {
-            throw new RuntimeException("Esta invitación no es para el email indicado");
+            throw new RuntimeException("Esta invitación no es para tu email.");
         }
 
         // Actualizar invitación a REJECTED

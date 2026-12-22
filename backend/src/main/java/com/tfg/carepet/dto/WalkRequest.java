@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class WalkRequest {
 
-    @NotNull(message = "El ID de la mascota es obligatorio")
+    @NotNull(message = "El ID de la mascota es obligatorio.")
     private Long petId;
 
     private String walkedAt;

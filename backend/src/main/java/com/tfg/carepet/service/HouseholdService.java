@@ -55,7 +55,7 @@ public class HouseholdService {
 
     // Buscar hogar por ID
     public HouseholdResponse getHouseholdById(Long id) {
-        Household household = householdRepository.findById(id).orElseThrow(() -> new RuntimeException("Hogar no encontrado"));
+        Household household = householdRepository.findById(id).orElseThrow(() -> new RuntimeException("Hogar no encontrado."));
 
         return convertToHouseholdResponse(household);
     }
@@ -67,7 +67,7 @@ public class HouseholdService {
         verifyUserIsOwner(id, userId);
 
         // Buscar hogar
-        Household household = householdRepository.findById(id).orElseThrow(() -> new RuntimeException("Hogar no encontrado"));
+        Household household = householdRepository.findById(id).orElseThrow(() -> new RuntimeException("Hogar no encontrado."));
 
         // Actualizar campos
         household.setName(request.getName());
@@ -84,7 +84,7 @@ public class HouseholdService {
         verifyUserIsOwner(id, userId);
 
         if (!householdRepository.existsById(id)) {
-            throw new RuntimeException("Hogar no encontrado");
+            throw new RuntimeException("Hogar no encontrado.");
         }
 
         householdRepository.deleteById(id);
@@ -129,10 +129,10 @@ public class HouseholdService {
     }
 
     private void verifyUserIsOwner(Long householdId, Long userId) {
-        HouseholdMember member = householdMemberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar"));
+        HouseholdMember member = householdMemberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar."));
 
         if (member.getRole() != HouseholdMember.Role.OWNER) {
-            throw new RuntimeException("Solo el propietario puede realizar esta acción");
+            throw new RuntimeException("Solo el propietario puede realizar esta acción.");
         }
     }
 }

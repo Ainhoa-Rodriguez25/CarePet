@@ -11,13 +11,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class MealRequest {
 
-    @NotNull(message = "El ID de la mascota es obligatorio")
+    @NotNull(message = "El ID de la mascota es obligatorio.")
     private Long petId;
 
-    @NotBlank(message = "La cantidad de comidas por dia es obligatoria")
+    @NotBlank(message = "El número de comidas por día es obligatorio.")
     private String mealsPerDay;
 
-    @NotBlank(message = "La hora de la primera comida es obligatoria")
+    @NotBlank(message = "La hora de la primera comida es obligatoria.")
     private String firstTime;
 
     private String secondTime;

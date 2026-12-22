@@ -21,7 +21,7 @@ public class AuthService {
     public AuthResponse register(RegisterRequest request) {
         // 1. Validar que el email no exista
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("El email ya está registrado");
+            throw new RuntimeException("El email ya está registrado.");
         }
 
         // 2. Crear usuario
@@ -47,11 +47,11 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         // 1. Buscar usuario por email
-        User user = userRepository.findByEmail(request.getEmail()).orElseThrow(() -> new RuntimeException("Credenciales inválidas"));
+        User user = userRepository.findByEmail(request.getEmail()).orElseThrow(() -> new RuntimeException("Email o contraseña incorrectos."));
 
         // 2. Verificar contraseña
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Credenciales inválidas");
+            throw new RuntimeException("Email o contraseña incorrectos.");
         }
 
         // 3. Generar token JWT

@@ -29,7 +29,7 @@ public class PetService {
 
         // Asignar raza (si se proporciona breedId)
         if (request.getBreedId() != null) {
-            Breed breed = breedRepository.findById(request.getBreedId()).orElseThrow(() -> new RuntimeException("Raza no encontrada"));
+            Breed breed = breedRepository.findById(request.getBreedId()).orElseThrow(() -> new RuntimeException("Raza no encontrada."));
             pet.setBreed(breed);
         }
 
@@ -59,21 +59,21 @@ public class PetService {
 
     // Obtener una mascota por ID
     public  PetResponse getPetById(Long id) {
-        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Mascota no encontrada"));
+        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Mascota no encontrada."));
 
         return convertToResponse(pet);
     }
 
     // Actualizar mascota
     public PetResponse updatePet(Long id, PetRequest request) {
-        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Mascota no encontrada"));
+        Pet pet = petRepository.findById(id).orElseThrow(() -> new RuntimeException("Mascota no encontrada."));
 
         pet.setName(request.getName());
         pet.setSpecies(Pet.Species.valueOf(request.getSpecies()));
 
         // Actualizar raza
         if (request.getBreedId() != null) {
-            Breed breed = breedRepository.findById(request.getBreedId()).orElseThrow(() -> new RuntimeException("Raza no encontrada"));
+            Breed breed = breedRepository.findById(request.getBreedId()).orElseThrow(() -> new RuntimeException("Raza no encontrada."));
             pet.setBreed(breed);
         } else {
             pet.setBreed(null);
@@ -98,7 +98,7 @@ public class PetService {
     // Eliminar mascota
     public void deletePet(Long id) {
         if (!petRepository.existsById(id)) {
-            throw new RuntimeException("Mascota no encontrada");
+            throw new RuntimeException("Mascota no encontrada.");
         }
         petRepository.deleteById(id);
     }

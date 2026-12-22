@@ -71,13 +71,13 @@ public class MedicationService {
     }
 
     public MedicationResponse getMedicationById(Long medicationId) {
-        Medication medication = medicationRepository.findById(medicationId).orElseThrow(() -> new RuntimeException("Medicamento no encontrado"));
+        Medication medication = medicationRepository.findById(medicationId).orElseThrow(() -> new RuntimeException("Medicamento no encontrado."));
 
         return convertToMedicationResponse(medication);
     }
 
     public MedicationResponse updateMedication(Long medicationId, MedicationRequest request) {
-        Medication medication = medicationRepository.findById(medicationId).orElseThrow(() -> new RuntimeException("Medicamento no encontrado"));
+        Medication medication = medicationRepository.findById(medicationId).orElseThrow(() -> new RuntimeException("Medicamento no encontrado."));
 
         // Actualizar campos
         medication.setName(request.getName());
@@ -118,14 +118,14 @@ public class MedicationService {
 
     public void deleteMedication(Long medicationId) {
         if (!medicationRepository.existsById(medicationId)) {
-            throw new RuntimeException("Medicamento no encontrado");
+            throw new RuntimeException("Medicamento no encontrado.");
         }
 
         medicationRepository.deleteById(medicationId);
     }
 
     public MedicationLogResponse logMedication(MedicationLogRequest request) {
-        Medication medication = medicationRepository.findById(request.getMedicationId()).orElseThrow(() -> new RuntimeException("Medicamento no encontrado"));
+        Medication medication = medicationRepository.findById(request.getMedicationId()).orElseThrow(() -> new RuntimeException("Medicamento no encontrado."));
 
         // Validación anti-duplicados
         LocalDate today = LocalDate.now();
@@ -156,7 +156,7 @@ public class MedicationService {
 
         if (count >= maxTimesPerDay) {
             throw new RuntimeException(
-                    "El medicamento ya se administró " + count + " vez/veces hoy. " + "Según la frecuencia (" + medication.getFrequency() + "), " + "solo se puede administrar " + maxTimesPerDay + " vez/veces al día."
+                    "Hoy ya se han registrado todas las tomas permitidas de este medicamento (máximo: " + maxTimesPerDay + " al día)."
             );
         }
 
@@ -170,7 +170,7 @@ public class MedicationService {
         // El username en nuestro sistema es el userId (ver JwtAuthenticationFilter)
         Long userId = Long.parseLong(userDetails.getUsername());
         User currentUser = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         // Crear log con usuario real
         MedicationLog log = new MedicationLog();

@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class HouseholdRequest {
 
-    @NotBlank(message = "El nombre del hogar es obligatorio")
+    @NotBlank(message = "El nombre del hogar es obligatorio.")
     private String name;
 
     private String description;

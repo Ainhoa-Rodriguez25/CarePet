@@ -66,14 +66,14 @@ public class MealService {
 
     // Obtener una comida por ID
     public MealResponse getMealById(Long id) {
-        Meal meal = mealRepository.findById(id).orElseThrow(() -> new RuntimeException("Comida no encontrada"));
+        Meal meal = mealRepository.findById(id).orElseThrow(() -> new RuntimeException("Rutina de comidas no encontrada."));
 
         return convertToMealResponse(meal);
     }
 
     // Actualizar comida
     public MealResponse updateMeal(Long id, MealRequest request) {
-        Meal meal = mealRepository.findById(id).orElseThrow(() -> new RuntimeException("Comida no encontrada"));
+        Meal meal = mealRepository.findById(id).orElseThrow(() -> new RuntimeException("Rutina de comidas no encontrada."));
 
         meal.setMealsPerDay(Integer.parseInt(request.getMealsPerDay()));
         meal.setFirstTime(LocalTime.parse(request.getFirstTime()));
@@ -107,7 +107,7 @@ public class MealService {
     // Eliminar comida
     public void deleteMeal(Long id) {
         if (!mealRepository.existsById(id)) {
-            throw new RuntimeException("Comida no encontrada");
+            throw new RuntimeException("Rutina de comidas no encontrada.");
         }
 
         mealRepository.deleteById(id);
@@ -116,16 +116,14 @@ public class MealService {
     // Registrar que se dio una comida
     public MealLogResponse logMeal(MealLogRequest request) {
         Meal meal = mealRepository.findById(request.getMealId())
-                .orElseThrow(() -> new RuntimeException("Comida no encontrada"));
+                .orElseThrow(() -> new RuntimeException("Rutina de comidas no encontrada."));
 
         LocalDate today = LocalDate.now();
         Long count = mealLogRepository.countByMealIdAndDate(request.getMealId(), today);
 
         if (count >= meal.getMealsPerDay()) {
             throw new RuntimeException(
-                    "La comida ya se administró " + count + " vez/veces hoy. " +
-                            "Según la configuración (mealsPerDay = " + meal.getMealsPerDay() + "), " +
-                            "solo se puede administrar " + meal.getMealsPerDay() + " vez/veces al día."
+                    "Hoy ya se han registrado todas las comidas de esta rutina (máximo: " + meal.getMealsPerDay() + " al día)."
             );
         }
 
@@ -137,7 +135,7 @@ public class MealService {
 
         Long userId = Long.parseLong(userDetails.getUsername());
         User currentUser = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         MealLog log = new MealLog();
         log.setMealId(request.getMealId());

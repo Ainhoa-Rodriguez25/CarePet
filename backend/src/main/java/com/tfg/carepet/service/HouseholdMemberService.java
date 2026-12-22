@@ -21,16 +21,16 @@ public class HouseholdMemberService {
         verifyUserIsOwner(householdId, userId);
 
         // Buscar miembro a modificar
-        HouseholdMember member = memberRepository.findById(memberId).orElseThrow(() -> new RuntimeException("Miembro no encontrado"));
+        HouseholdMember member = memberRepository.findById(memberId).orElseThrow(() -> new RuntimeException("Miembro no encontrado."));
 
         // Verificar si pertenece al hogar
         if (!member.getHouseholdId().equals(householdId)) {
-            throw new RuntimeException("Este miembro no pertenece a este hogar");
+            throw new RuntimeException("Este miembro no pertenece a este hogar.");
         }
 
         // Verificar que NO sea OWNER
         if (member.getRole() == HouseholdMember.Role.OWNER) {
-            throw new RuntimeException("No se puede cambiar el rol del propietario");
+            throw new RuntimeException("No se puede cambiar el rol del propietario.");
         }
 
         // Parsear nuevo rol del miembro
@@ -38,7 +38,7 @@ public class HouseholdMemberService {
 
         // Verificar que no se intente asignar OWNER
         if (newRole == HouseholdMember.Role.OWNER) {
-            throw new RuntimeException("No se puede asignar el rol de propietario");
+            throw new RuntimeException("No se puede asignar el rol de propietario.");
         }
 
         member.setRole(newRole);
@@ -50,21 +50,21 @@ public class HouseholdMemberService {
     public void removeMember(Long householdId, Long memberId, Long userId) {
         verifyUserIsOwnerOrAdmin(householdId, userId);
 
-        HouseholdMember member = memberRepository.findById(memberId).orElseThrow(() -> new RuntimeException("Miembro no encontrado"));
+        HouseholdMember member = memberRepository.findById(memberId).orElseThrow(() -> new RuntimeException("Miembro no encontrado."));
 
         // Verificar si pertenece al hogar
         if (!member.getHouseholdId().equals(householdId)) {
-            throw new RuntimeException("Este miembro no pertenece a este hogar");
+            throw new RuntimeException("Este miembro no pertenece a este hogar.");
         }
 
         // Verificar que NO sea OWNER
         if (member.getRole() == HouseholdMember.Role.OWNER) {
-            throw new RuntimeException("No se puede expulsar al propietario");
+            throw new RuntimeException("No se puede expulsar al propietario.");
         }
 
         // Verificar que no sea uno mismo
         if (member.getUserId().equals(userId)) {
-            throw new RuntimeException("No puedes expulsarte a ti mismo");
+            throw new RuntimeException("No puedes expulsarte a ti mismo.");
         }
 
         // Eliminar miembro del hogar
@@ -74,7 +74,7 @@ public class HouseholdMemberService {
     // Opción para que usuario pueda salir del hogar voluntariamente
     @Transactional
     public void leaveHousehold(Long householdId, Long userId) {
-        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar"));
+        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar."));
 
         // Verificar que NO sea OWNER
         if (member.getRole() == HouseholdMember.Role.OWNER) {
@@ -86,18 +86,18 @@ public class HouseholdMemberService {
     }
 
     private void verifyUserIsOwnerOrAdmin(Long householdId, Long userId) {
-        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar"));
+        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar."));
 
         if (member.getRole() == HouseholdMember.Role.MEMBER) {
-            throw new RuntimeException("No tienes permisos para realizar esta acción");
+            throw new RuntimeException("No tienes permisos para realizar esta acción.");
         }
     }
 
     private void verifyUserIsOwner(Long householdId, Long userId) {
-        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar"));
+        HouseholdMember member = memberRepository.findByHouseholdIdAndUserId(householdId, userId).orElseThrow(() -> new RuntimeException("No eres miembro de este hogar."));
 
         if (member.getRole() != HouseholdMember.Role.OWNER) {
-            throw new RuntimeException("Solo el propietario puede realizar esta acción");
+            throw new RuntimeException("Solo el propietario puede realizar esta acción.");
         }
     }
 }

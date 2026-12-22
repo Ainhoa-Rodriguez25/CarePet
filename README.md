@@ -59,6 +59,26 @@ docker-compose down
 
 ---
 
+## Tests
+
+### Backend
+
+```bash
+cd backend
+./mvnw test                 # tests unitarios (no necesitan base de datos)
+./mvnw test -Pintegration   # incluye los tests de integración (necesitan MySQL en marcha)
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm test             # ejecuta los tests una vez
+npm run test:watch   # vuelve a ejecutarlos al guardar cambios
+```
+
+---
+
 ## Usuarios de prueba
 
 | Nombre | Email | Contraseña |

@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import petService from '../../services/petService';
 import householdService from '../../services/householdService';
 import PetCard from '../../components/pets/PetCard';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function PetsPage() {
     const { user } = useAuth();
@@ -21,7 +22,7 @@ function PetsPage() {
             const petsData = await petService.getPetsByHousehold(householdId);
             setPets(petsData || []);
         } catch (err) {
-            setError('Error al cargar las mascotas.');
+            setError('No se han podido cargar las mascotas. Inténtalo de nuevo.');
             console.error(err);
         } finally {
             setLoadingPets(false);
@@ -49,7 +50,7 @@ function PetsPage() {
                 await loadPets(activeHousehold.id);
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -64,8 +65,7 @@ function PetsPage() {
             await petService.deletePet(petId);
             setPets((prev) => prev.filter((p) => p.id !== petId));
         } catch (err) {
-            setError('Error al eliminar la mascota.');
-            console.error(err);
+            setError(getErrorMessage(err, 'No se ha podido eliminar la mascota. Inténtalo de nuevo.'));
         }
     };
 

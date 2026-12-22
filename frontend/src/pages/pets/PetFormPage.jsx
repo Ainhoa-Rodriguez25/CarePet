@@ -4,6 +4,7 @@ import { useAuth } from "../../hooks/useAuth.js";
 import petService from "../../services/petService.js";
 import householdService from "../../services/householdService.js";
 import PetsPage from "./PetsPage.jsx";
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const SPECIES_OPTIONS = [
     { value: 'dog',     label: '🐶 Perro'   },
@@ -104,7 +105,7 @@ function PetFormPage() {
                 }
             } catch (err) {
                 console.error('Error en loadInitialData:', err)
-                setError('Error al cargar los datos: ' + (err.message || 'desconocido'));
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
             } finally {
                 setLoadingData(false);
             }
@@ -148,12 +149,12 @@ function PetFormPage() {
 
         // Validaciones básicas
         if (!formData.name.trim()) {
-            setError('El nombre es obligatorio');
+            setError('El nombre es obligatorio.');
             return;
         }
 
         if (!formData.species) {
-            setError('La especie es obligatoria');
+            setError('Selecciona la especie.');
             return;
         }
 
@@ -183,9 +184,7 @@ function PetFormPage() {
             // Tras guardar, se vuelve a lista de mascotas
             navigate('/pets');
         } catch (err) {
-            const msg = err.response?.data?.message || err.response?.data || 'Error al guardar la mascota.';
-            setError(typeof msg === 'string' ? msg : 'Error al guardar la mascota.');
-            console.error('Error completo:', err.response?.data);
+            setError(getErrorMessage(err, 'No se ha podido guardar la mascota. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

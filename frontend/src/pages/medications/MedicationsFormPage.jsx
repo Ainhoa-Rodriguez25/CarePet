@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import medicationService from '../../services/medicationService';
 import householdService from '../../services/householdService';
 import petService from '../../services/petService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const FREQUENCY_OPTIONS = [
     { value: 'daily',       label: 'Una vez al día'    },
@@ -92,7 +93,7 @@ function MedicationFormPage() {
                 }
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoadingData(false);
@@ -123,27 +124,27 @@ function MedicationFormPage() {
         e.preventDefault();
 
         if (!formData.petId) {
-            setError('Selecciona una mascota');
+            setError('Selecciona una mascota.');
             return;
         }
         if (!formData.name.trim()) {
-            setError('El nombre del medicamento es obligatorio');
+            setError('El nombre del medicamento es obligatorio.');
             return;
         }
         if (!formData.dosage.trim()) {
-            setError('La dosis es obligatoria');
+            setError('La dosis es obligatoria.');
             return;
         }
         if (!formData.frequency) {
-            setError('La frecuencia es obligatoria');
+            setError('Selecciona la frecuencia.');
             return;
         }
         if (formData.frequency !== 'AS_NEEDED' && !formData.timeOfDay) {
-            setError('La hora de la primera toma es obligatoria');
+            setError('La hora de la primera toma es obligatoria.');
             return;
         }
         if (!formData.startDate) {
-            setError('La fecha de inicio es obligatoria');
+            setError('La fecha de inicio es obligatoria.');
             return;
         }
 
@@ -173,11 +174,7 @@ function MedicationFormPage() {
             navigate('/medications');
 
         } catch (err) {
-            const msg = err.response?.data?.message
-                || err.response?.data
-                || 'Error al guardar la medicación.';
-            setError(typeof msg === 'string' ? msg : 'Error al guardar la medicación.');
-            console.error('Error completo:', err.response?.data);
+            setError(getErrorMessage(err, 'No se ha podido guardar el medicamento. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

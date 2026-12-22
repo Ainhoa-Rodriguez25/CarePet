@@ -14,13 +14,13 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class PetRequest {
 
-    @NotNull(message = "El ID del hogar es obligatorio")
+    @NotNull(message = "El ID del hogar es obligatorio.")
     private Long householdId;
 
-    @NotBlank(message = "El nombre es obligatorio")
+    @NotBlank(message = "El nombre es obligatorio.")
     private String name;
 
-    @NotBlank(message = "La especie es obligatoria")
+    @NotBlank(message = "La especie es obligatoria.")
     private String species;
 
     private Long breedId; // Puede ser null

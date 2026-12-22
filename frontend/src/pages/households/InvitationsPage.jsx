@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import invitationService from '../../services/invitationService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 // Mapa de roles para mostrarlos en español
 const roleLabel = {
@@ -27,7 +28,7 @@ function InvitationsPage() {
                 const data = await invitationService.getPendingInvitations(user.email);
                 setInvitations(data || []);
             } catch (err) {
-                setError('Error al cargar las invitaciones.');
+                setError('No se han podido cargar las invitaciones. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -50,8 +51,7 @@ function InvitationsPage() {
                 navigate('/households');
             }
         } catch (err) {
-            setError('Error al responder la invitación.');
-            console.error(err);
+            setError(getErrorMessage(err, 'No se ha podido responder a la invitación. Inténtalo de nuevo.'));
         }
     };
 

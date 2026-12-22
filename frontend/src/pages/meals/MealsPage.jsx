@@ -5,6 +5,7 @@ import mealService from '../../services/mealService';
 import householdService from '../../services/householdService';
 import petService from '../../services/petService';
 import MealCard from '../../components/meals/MealCard';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function MealsPage() {
     const { user } = useAuth();
@@ -22,7 +23,7 @@ function MealsPage() {
             const data = await mealService.getMealsByPet(petId);
             setMeals(data || []);
         } catch (err) {
-            setError('Error al cargar las comidas.');
+            setError('No se han podido cargar las rutinas de comidas. Inténtalo de nuevo.');
             console.error(err);
         } finally {
             setLoadingMeals(false);
@@ -55,7 +56,7 @@ function MealsPage() {
                 }
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -70,8 +71,7 @@ function MealsPage() {
             await mealService.deleteMeal(mealId);
             setMeals(prev => prev.filter(m => m.id !== mealId));
         } catch (err) {
-            setError('Error al eliminar la rutina de comidas.');
-            console.error(err);
+            setError(getErrorMessage(err, 'No se ha podido eliminar la rutina de comidas. Inténtalo de nuevo.'));
         }
     };
 

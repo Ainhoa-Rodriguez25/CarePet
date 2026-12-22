@@ -10,10 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChangePasswordRequest {
-    @NotBlank(message = "La contraseña actual es obligatoria")
+    @NotBlank(message = "La contraseña actual es obligatoria.")
     private String currentPassword;
 
-    @NotBlank(message = "La nueva contraseña es obligatoria")
-    @Size(min = 6, message = "La nueva contraseña debe tener al menos 6 caracteres")
+    @NotBlank(message = "La nueva contraseña es obligatoria.")
+    @Size(min = 6, message = "La nueva contraseña debe tener al menos 6 caracteres.")
     private String newPassword;
 }

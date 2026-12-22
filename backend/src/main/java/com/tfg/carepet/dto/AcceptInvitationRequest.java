@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AcceptInvitationRequest {
 
-    @NotNull(message = "El campo aceptar/rechazar es obligatorio")
+    @NotNull(message = "El campo aceptar/rechazar es obligatorio.")
     private Boolean accept;
 }

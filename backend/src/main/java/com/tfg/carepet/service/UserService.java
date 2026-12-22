@@ -18,14 +18,14 @@ public class UserService {
     // Obtener perfil del usuario
     public UserProfileResponse getProfile(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
         return convertToResponse(user);
     }
 
     // Actualizar nombre del usuario
     public UserProfileResponse updateProfile(Long userId, UpdateProfileRequest request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         user.setName(request.getName());
         User savedUser = userRepository.save(user);
@@ -35,11 +35,11 @@ public class UserService {
     // Cambiar contraseña
     public void changePassword(Long userId, ChangePasswordRequest request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         // Verificar que la contraseña actual es correcta
         if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            throw new RuntimeException("La contraseña actual es incorrecta");
+            throw new RuntimeException("La contraseña actual es incorrecta.");
         }
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));

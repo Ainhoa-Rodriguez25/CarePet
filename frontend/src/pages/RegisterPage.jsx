@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { getErrorMessage } from '../utils/errorMessage';
 
 function RegisterPage() {
     // Campos del formulario
@@ -26,13 +27,13 @@ function RegisterPage() {
 
         // Validación para comprobar que password y confirmPass coinciden
         if (password !== confirmPass) {
-            setConfirmPass('Las constraseñas no coinciden');
+            setError('Las contraseñas no coinciden.');
             return;
         }
 
         // Validar longitud de password
         if (password.length < 6) {
-            setError('La contraseña debe tener al menos 6 caracteres');
+            setError('La contraseña debe tener al menos 6 caracteres.');
             return;
         }
 
@@ -44,8 +45,7 @@ function RegisterPage() {
             await register(name, email, password);
             navigate('/dashboard');
         } catch (err) {
-            const msg = err.response?.data?.message || 'Error al registrarse. Inténtelo de nuevo';
-            setError(msg);
+            setError(getErrorMessage(err, 'No se ha podido crear la cuenta. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

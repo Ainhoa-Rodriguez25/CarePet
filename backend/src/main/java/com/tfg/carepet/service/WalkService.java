@@ -44,7 +44,7 @@ public class WalkService {
 
         Long userId = Long.parseLong(userDetails.getUsername());
         User currentUser = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado."));
 
         walk.setWalkedByUserId(currentUser.getId());
         walk.setNotes(request.getNotes());
@@ -67,13 +67,13 @@ public class WalkService {
 
     public WalkResponse getWalkById(Long id) {
         Walk walk = walkRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Paseo no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Paseo no encontrado."));
         return convertToWalkResponse(walk);
     }
 
     public void deleteWalk(Long id) {
         if (!walkRepository.existsById(id)) {
-            throw new RuntimeException("Paseo no encontrado");
+            throw new RuntimeException("Paseo no encontrado.");
         }
         walkRepository.deleteById(id);
     }

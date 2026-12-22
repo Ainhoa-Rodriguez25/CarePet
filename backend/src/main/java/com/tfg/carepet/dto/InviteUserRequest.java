@@ -11,11 +11,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class InviteUserRequest {
 
-    @NotBlank(message = "El email del usuario invitado es obligatorio")
-    @Email(message = "Email inválido")
+    @NotBlank(message = "El email del usuario invitado es obligatorio.")
+    @Email(message = "El email debe ser válido.")
     private String invitedUserEmail;
 
-    @NotBlank(message = "El rol es obligatorio")
+    @NotBlank(message = "El rol es obligatorio.")
     private String roleOffered;
 
     private String message;

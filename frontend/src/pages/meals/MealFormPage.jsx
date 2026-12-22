@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import mealService from '../../services/mealService';
 import householdService from '../../services/householdService';
 import petService from '../../services/petService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const MEALS_PER_DAY_OPTIONS = [
     { value: '1', label: 'Una vez al día'       },
@@ -70,7 +71,7 @@ function MealFormPage() {
                 }
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoadingData(false);
@@ -101,15 +102,15 @@ function MealFormPage() {
         e.preventDefault();
 
         if (!formData.petId) {
-            setError('Selecciona una mascota');
+            setError('Selecciona una mascota.');
             return;
         }
         if (!formData.mealsPerDay) {
-            setError('Selecciona el número de comidas por día');
+            setError('Selecciona el número de comidas por día.');
             return;
         }
         if (!formData.firstTime) {
-            setError('La hora de la primera comida es obligatoria');
+            setError('La hora de la primera comida es obligatoria.');
             return;
         }
 
@@ -138,11 +139,7 @@ function MealFormPage() {
             navigate('/meals');
 
         } catch (err) {
-            const msg = err.response?.data?.message
-                || err.response?.data
-                || 'Error al guardar la rutina de comidas.';
-            setError(typeof msg === 'string' ? msg : 'Error al guardar la rutina de comidas.');
-            console.error('Error completo:', err.response?.data);
+            setError(getErrorMessage(err, 'No se ha podido guardar la rutina de comidas. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

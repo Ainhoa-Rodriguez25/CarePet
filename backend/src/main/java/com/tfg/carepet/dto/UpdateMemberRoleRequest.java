@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UpdateMemberRoleRequest {
 
-    @NotBlank(message = "El nuevo rol es obligatorio")
+    @NotBlank(message = "El nuevo rol es obligatorio.")
     private String newRole;
 }

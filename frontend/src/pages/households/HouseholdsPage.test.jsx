@@ -23,7 +23,7 @@ const HOUSEHOLD = {
     description: 'Hogar principal',
     createdAt: '2026-01-15T10:00:00',
 };
-const DELETE_ERROR_MESSAGE = 'Error al eliminar el hogar. Inténtelo de nuevo.';
+const DELETE_ERROR_MESSAGE = 'No se ha podido eliminar el hogar. Inténtalo de nuevo.';
 
 function renderPage() {
     return render(

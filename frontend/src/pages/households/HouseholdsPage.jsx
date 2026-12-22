@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth} from "../../hooks/useAuth.js";
 import householdService from "../../services/householdService.js";
 import HouseholdCard from "../../components/households/HouseholdCard.jsx";
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function HouseholdsPage() {
     const { user } = useAuth();
@@ -19,7 +20,7 @@ function HouseholdsPage() {
                 const data = await householdService.getHouseholdByUser(user.id);
                 setHouseholds(data || []);
             } catch (err) {
-                setError('Error al cargar los hogares. Inténtelo de nuevo.');
+                setError('No se han podido cargar los hogares. Inténtalo de nuevo.');
                 console.log(err);
             } finally {
                 setLoading(false);
@@ -33,8 +34,8 @@ function HouseholdsPage() {
         try {
             await householdService.deleteHousehold(householdId, user.id);
             setHouseholds((prev) => prev.filter((h) => h.id !== householdId));
-        } catch {
-            setError('Error al eliminar el hogar. Inténtelo de nuevo.');
+        } catch (err) {
+            setError(getErrorMessage(err, 'No se ha podido eliminar el hogar. Inténtalo de nuevo.'));
         }
     };
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { getErrorMessage } from '../utils/errorMessage';
 
 function LoginPage() {
     // Los campos del formulario se encuentran vacíos desde un inicio
@@ -21,7 +22,7 @@ function LoginPage() {
 
         // Validación de campos obligatorios
         if (!email || !password) {
-            setError('Por favor completa todos los campos');
+            setError('El email y la contraseña son obligatorios.');
             return;
         }
 
@@ -32,8 +33,7 @@ function LoginPage() {
             await login(email, password);
             navigate('/dashboard');
         } catch (err) {
-            const msg = err.response?.data?.message || 'Email o contraseña incorrectos';
-            setError(msg);
+            setError(getErrorMessage(err, 'No se ha podido iniciar sesión. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

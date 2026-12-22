@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import petService from '../../services/petService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const getSpeciesEmoji = (species) => {
     const emojis = {
@@ -65,7 +66,7 @@ function PetDetailPage() {
                 const data = await petService.getPetById(id);
                 setPet(data);
             } catch (err) {
-                setError('No se pudo cargar la mascota.');
+                setError('No se ha podido cargar la mascota. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -81,8 +82,7 @@ function PetDetailPage() {
                 await petService.deletePet(id);
                 navigate('/pets');
             } catch (err) {
-                setError('Error al eliminar la mascota.');
-                console.error(err);
+                setError(getErrorMessage(err, 'No se ha podido eliminar la mascota. Inténtalo de nuevo.'));
             }
         }
     };

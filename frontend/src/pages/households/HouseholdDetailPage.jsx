@@ -5,6 +5,7 @@ import householdService from '../../services/householdService';
 import petService from "../../services/petService.js";
 import invitationService from "../../services/invitationService.js";
 import InviteForm from "../../components/households/InviteForm.jsx";
+import { getErrorMessage } from '../../utils/errorMessage';
 
 // Roles
 const roleLabel = {
@@ -61,7 +62,7 @@ function HouseholdDetailPage() {
                 setPets(petsData || []);
                 setInvitations(invitationsData || []);
             } catch (err) {
-                setError('No se pudo cargar el hogar.');
+                setError('No se ha podido cargar el hogar. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -77,8 +78,7 @@ function HouseholdDetailPage() {
                 await householdService.deleteHousehold(id, user.id);
                 navigate('/households');
             } catch (err) {
-                setError('Error al eliminar el hogar.');
-                console.error(err);
+                setError(getErrorMessage(err, 'No se ha podido eliminar el hogar. Inténtalo de nuevo.'));
             }
         }
     };

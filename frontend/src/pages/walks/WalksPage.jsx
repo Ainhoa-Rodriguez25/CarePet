@@ -4,6 +4,7 @@ import walkService from '../../services/walkService';
 import householdService from '../../services/householdService';
 import petService from '../../services/petService';
 import WalkCard from '../../components/walks/WalkCard';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function WalksPage() {
     const { user } = useAuth();
@@ -32,7 +33,7 @@ function WalksPage() {
             const data = await walkService.getWalksByPet(petId);
             setWalks(data || []);
         } catch (err) {
-            setError('Error al cargar los paseos.');
+            setError('No se han podido cargar los paseos. Inténtalo de nuevo.');
             console.error(err);
         } finally {
             setLoadingWalks(false);
@@ -64,7 +65,7 @@ function WalksPage() {
                 }
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -79,8 +80,7 @@ function WalksPage() {
             await walkService.deleteWalk(walkId);
             setWalks(prev => prev.filter(w => w.id !== walkId));
         } catch (err) {
-            setError('Error al eliminar el paseo.');
-            console.error(err);
+            setError(getErrorMessage(err, 'No se ha podido eliminar el paseo. Inténtalo de nuevo.'));
         }
     };
 
@@ -109,8 +109,7 @@ function WalksPage() {
             setShowModal(false);
 
         } catch (err) {
-            setWalkError('Error al registrar el paseo.');
-            console.error(err);
+            setWalkError(getErrorMessage(err, 'No se ha podido registrar el paseo. Inténtalo de nuevo.'));
         } finally {
             setWalkLoading(false);
         }

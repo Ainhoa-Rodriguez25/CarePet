@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import householdService from '../../services/householdService';
 import HouseholdsPage from "./HouseholdsPage.jsx";
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function HouseholdFormPage() {
     const { id } = useParams();
@@ -31,7 +32,7 @@ function HouseholdFormPage() {
                     description: data.description || '',
                 });
             } catch (err) {
-                setError('Error al cargar el hogar');
+                setError('No se ha podido cargar el hogar. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoadingData(false);
@@ -50,7 +51,7 @@ function HouseholdFormPage() {
         e.preventDefault();
 
         if (!formData.name.trim()) {
-            setError('El nombre del hogar es obligatorio');
+            setError('El nombre del hogar es obligatorio.');
             return;
         }
 
@@ -71,9 +72,7 @@ function HouseholdFormPage() {
 
             navigate('/households');
         } catch (err) {
-            const msg = err.response?.data?.message || err.response?.data || 'Error al guardar el hogar.';
-            setError(typeof msg === 'string' ? msg : 'Error al guardar el hogar');
-            console.error('Error completo:', err.response?.data);
+            setError(getErrorMessage(err, 'No se ha podido guardar el hogar. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

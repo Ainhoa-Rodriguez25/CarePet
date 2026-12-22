@@ -1,6 +1,7 @@
 import { useState} from "react";
 import invitationService from "../../services/invitationService";
 import { useAuth } from "../../hooks/useAuth.js";
+import { getErrorMessage } from '../../utils/errorMessage';
 
 // Roles que se ofrecen al invitar a alguien
 const ROLE_OPTIONS = [
@@ -31,14 +32,14 @@ function InviteForm({ householdId, onInviteSent }) {
 
         // Validación básica del email
         if (!formData.invitedUserEmail.trim()) {
-            setError('El email del usuario es obligatorio');
+            setError('El email del usuario es obligatorio.');
             return;
         }
 
         // Validación del formato email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.invitedUserEmail)) {
-            setError('El email no tiene un formato válido');
+            setError('El email debe ser válido.');
             return;
         }
 
@@ -64,9 +65,7 @@ function InviteForm({ householdId, onInviteSent }) {
 
             if (onInviteSent) onInviteSent();
         } catch (err) {
-            const msg = err.response?.data?.message || err.response?.data || 'Error al enviar la invitación.';
-            setError(typeof msg === 'string' ? msg : 'Error al enviar la invitación.');
-            console.error('Error completo:', err.response?.data);
+            setError(getErrorMessage(err, 'No se ha podido enviar la invitación. Inténtalo de nuevo.'));
         } finally {
             setLoading(false);
         }

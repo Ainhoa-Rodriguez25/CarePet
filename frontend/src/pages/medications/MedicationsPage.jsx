@@ -5,6 +5,7 @@ import medicationService from '../../services/medicationService';
 import householdService from '../../services/householdService';
 import petService from '../../services/petService';
 import MedicationCard from '../../components/medications/MedicationCard';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 function MedicationsPage() {
     const { user } = useAuth();
@@ -23,7 +24,7 @@ function MedicationsPage() {
             const data = await medicationService.getMedicationsByPet(petId);
             setMedications(data || []);
         } catch (err) {
-            setError('Error al cargar las medicaciones.');
+            setError('No se han podido cargar los medicamentos. Inténtalo de nuevo.');
             console.error(err);
         } finally {
             setLoadingMeds(false);
@@ -59,7 +60,7 @@ function MedicationsPage() {
                 }
 
             } catch (err) {
-                setError('Error al cargar los datos.');
+                setError('No se han podido cargar los datos. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -74,8 +75,7 @@ function MedicationsPage() {
             await medicationService.deleteMedication(medicationId);
             setMedications(prev => prev.filter(m => m.id !== medicationId));
         } catch (err) {
-            setError('Error al eliminar la medicación.');
-            console.error(err);
+            setError(getErrorMessage(err, 'No se ha podido eliminar el medicamento. Inténtalo de nuevo.'));
         }
     };
 

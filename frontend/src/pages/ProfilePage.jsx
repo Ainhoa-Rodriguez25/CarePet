@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import userService from '../services/userService';
+import { getErrorMessage } from '../utils/errorMessage';
 
 const formatDate = (dateStr) => {
     if (!dateStr) return null;
@@ -41,7 +42,7 @@ function ProfilePage() {
                 setProfile(data);
                 setNewName(data.name);
             } catch (err) {
-                setError('Error al cargar el perfil.');
+                setError('No se ha podido cargar el perfil. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -55,7 +56,7 @@ function ProfilePage() {
     const handleNameSubmit = async (e) => {
         e.preventDefault();
         if (!newName.trim()) {
-            setNameError('El nombre no puede estar vacío');
+            setNameError('El nombre es obligatorio.');
             return;
         }
 
@@ -81,8 +82,7 @@ function ProfilePage() {
             setShowEditName(false);
 
         } catch (err) {
-            setNameError('Error al actualizar el nombre.');
-            console.error(err);
+            setNameError(getErrorMessage(err, 'No se ha podido actualizar el nombre. Inténtalo de nuevo.'));
         } finally {
             setNameLoading(false);
         }
@@ -93,19 +93,19 @@ function ProfilePage() {
         e.preventDefault();
 
         if (!passwordForm.currentPassword) {
-            setPassError('Introduce tu contraseña actual');
+            setPassError('La contraseña actual es obligatoria.');
             return;
         }
         if (!passwordForm.newPassword) {
-            setPassError('Introduce la nueva contraseña');
+            setPassError('La nueva contraseña es obligatoria.');
             return;
         }
         if (passwordForm.newPassword.length < 6) {
-            setPassError('La nueva contraseña debe tener al menos 6 caracteres');
+            setPassError('La nueva contraseña debe tener al menos 6 caracteres.');
             return;
         }
         if (passwordForm.newPassword !== passwordForm.confirmPassword) {
-            setPassError('Las contraseñas no coinciden');
+            setPassError('Las contraseñas no coinciden.');
             return;
         }
 
@@ -124,10 +124,7 @@ function ProfilePage() {
             setShowChangePassword(false);
 
         } catch (err) {
-            const msg = err.response?.data?.message
-                || err.response?.data
-                || 'Error al cambiar la contraseña.';
-            setPassError(typeof msg === 'string' ? msg : 'Error al cambiar la contraseña.');
+            setPassError(getErrorMessage(err, 'No se ha podido cambiar la contraseña. Inténtalo de nuevo.'));
         } finally {
             setPassLoading(false);
         }

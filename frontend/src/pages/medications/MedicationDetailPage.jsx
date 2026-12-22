@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import medicationService from '../../services/medicationService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const frequencyLabel = {
     'daily':       'Una vez al día',
@@ -62,7 +63,7 @@ function MedicationDetailPage() {
                 setHistory(historyData || []);
 
             } catch (err) {
-                setError('No se pudo cargar el medicamento.');
+                setError('No se ha podido cargar el medicamento. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -78,8 +79,7 @@ function MedicationDetailPage() {
                 await medicationService.deleteMedication(id);
                 navigate('/medications');
             } catch (err) {
-                setError('Error al eliminar el medicamento.');
-                console.error(err);
+                setError(getErrorMessage(err, 'No se ha podido eliminar el medicamento. Inténtalo de nuevo.'));
             }
         }
     };
@@ -106,8 +106,7 @@ function MedicationDetailPage() {
             setShowLogForm(false);
 
         } catch (err) {
-            setLogError('Error al registrar la toma.');
-            console.error(err);
+            setLogError(getErrorMessage(err, 'No se ha podido registrar la toma. Inténtalo de nuevo.'));
         } finally {
             setLogLoading(false);
         }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import mealService from '../../services/mealService';
+import { getErrorMessage } from '../../utils/errorMessage';
 
 const mealsPerDayLabel = {
     '1': 'Una vez al día',
@@ -52,7 +53,7 @@ function MealDetailPage() {
                 setHistory(historyData || []);
 
             } catch (err) {
-                setError('No se pudo cargar la rutina de comidas.');
+                setError('No se ha podido cargar la rutina de comidas. Inténtalo de nuevo.');
                 console.error(err);
             } finally {
                 setLoading(false);
@@ -68,8 +69,7 @@ function MealDetailPage() {
                 await mealService.deleteMeal(id);
                 navigate('/meals');
             } catch (err) {
-                setError('Error al eliminar la rutina.');
-                console.error(err);
+                setError(getErrorMessage(err, 'No se ha podido eliminar la rutina de comidas. Inténtalo de nuevo.'));
             }
         }
     };
@@ -95,8 +95,7 @@ function MealDetailPage() {
             setShowLogForm(false);
 
         } catch (err) {
-            setLogError('Error al registrar la comida.');
-            console.error(err);
+            setLogError(getErrorMessage(err, 'No se ha podido registrar la comida. Inténtalo de nuevo.'));
         } finally {
             setLogLoading(false);
         }

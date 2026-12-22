@@ -31,11 +31,10 @@ function HouseholdsPage() {
 
     const handleDelete = async (householdId) => {
         try {
-            await householdService.deleteHousehold(user.id);
+            await householdService.deleteHousehold(householdId, user.id);
             setHouseholds((prev) => prev.filter((h) => h.id !== householdId));
-        } catch (err) {
+        } catch {
             setError('Error al eliminar el hogar. Inténtelo de nuevo.');
-            console.error(err);
         }
     };
 
